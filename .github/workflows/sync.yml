@@ -1,7 +1,12 @@
 name: Sync and Build MRS Rulesets
-# Refresh workflow discovery on the fork; triggers and build logic unchanged.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'rules/**'
+      - 'scripts/**'
+      - '.github/workflows/sync.yml'
   schedule:
     # 每天北京时间 07:00 (UTC 23:00) 定时触发（上游 06:30 完成更新）
     - cron: '0 23 * * *'
@@ -9,6 +14,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: publish-mrs
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -51,6 +60,7 @@ jobs:
           tag_name: ${{ env.TAG_NAME }}
           draft: false
           prerelease: false
+          fail_on_unmatched_files: true
           files: |
             ./out/**/*.mrs
         env:

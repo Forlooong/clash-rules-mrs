@@ -1,0 +1,101 @@
+# Mihomo domain rules: +.example.com includes the apex and all subdomains.
+# Bare hostnames match only that host on a shared service.
+#
+# Bybit
+# https://github.com/v2fly/domain-list-community/blob/master/data/bybit
+# https://bybit-exchange.github.io/docs/v5/guide
+# https://bybit-exchange.github.io/docs/v5/ws/connect
++.byabcde.com
++.byapis.com
++.byapps.net
++.bybdc6.com
++.bybit-aws.com
++.bybit-global.com
++.bybit.ae
++.bybit.biz
++.bybit.cloud
++.bybit.com
++.bybit.eu
++.bybit.id
++.bybit.kz
++.bybit.nl
++.bybit.org
++.bybit.tr
++.bybitgeorgia.ge
++.bybitglobal.com
++.bycbe.com
++.bycsi.com
++.byd3c3.com
++.bymj.io
++.bytick.com
++.wsot2022.com
+bybit-exchange.github.io
+bybit.ada.support
+api.manepa.jp
+api-testnet.manepa.jp
+stream.manepa.jp
+api.spark-fintech.com
+api-testnet.spark-fintech.com
+stream.spark-fintech.com
+
+# Bybit telemetry. Keep the existing reject rules ahead of DIRECT.
++.ffbbbdc6d3c353211fe2ba39c9f744cd.com
++.ffe390afd658c19dcbf707e0597b846d.de
+
+# Binance
+# https://github.com/v2fly/domain-list-community/blob/master/data/binance
+# https://developers.binance.com/en/docs/products/spot/rest-api
+# https://www.binance.com/en/support/faq/detail/f77a002dca084b22ab2e13ccf2f13f18
+# https://github.com/blackmatrix7/ios_rule_script/blob/master/rule/Clash/Binance/Binance.list
++.binance.cc
++.binance.charity
++.binance.cloud
++.binance.co
++.binance.com
++.binance.info
++.binance.me
++.binance.net
++.binance.org
++.binance.th
++.binance.tr
++.binance.us
++.binance.vision
++.binanceapi.com
++.binancecnt.com
++.binancefuture.com
++.binanceru.net
++.binancezh.be
++.binancezh.biz
++.binancezh.cc
++.binancezh.co
++.binancezh.com
++.binancezh.info
++.binancezh.ink
++.binancezh.kim
++.binancezh.link
++.binancezh.live
++.binancezh.mobi
++.binancezh.net
++.binancezh.pro
++.binancezh.sh
++.binancezh.top
++.bmwweb.solutions
++.bnappweb.black
++.bnappzh.co
++.bnbchain.org
++.bnbstatic.com
++.bnbzh.ac
++.bntrace.com
++.bsappapi.cc
++.bsappapi.com
++.bscdnweb.com
++.nftstatic.com
++.poolbinance.com
++.saasexch.cc
++.saasexch.co
++.saasexch.com
++.saasexch.info
++.saasexch.io
++.trbinance.com
+zftksc.cdn-settings.appsflyersdk.com
+zftksc.launches.appsflyersdk.com
