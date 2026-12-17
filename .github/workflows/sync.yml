@@ -48,6 +48,9 @@ jobs:
           sudo mv mihomo /usr/local/bin/mihomo
           mihomo -v
 
+      - name: Test fixed direct rules
+        run: python3 -B scripts/test_apply_direct.py
+
       - name: Convert Rulesets
         run: |
           chmod +x scripts/build.sh

@@ -26,6 +26,18 @@ def load_rules(path):
     return rules
 
 
+def merge_direct(rules, fixed):
+    # Mihomo serializes the apex plus a subdomain wildcard as one +. rule.
+    merged = rules | fixed
+    for rule in fixed:
+        host = rule[2:] if rule.startswith("+.") else rule
+        if "+." + host in merged or "." + host in merged:
+            merged.discard(host)
+            merged.discard("." + host)
+            merged.add("+." + host)
+    return merged
+
+
 def filter_proxy(rules, fixed):
     roots = {entry[2:] for entry in fixed if entry.startswith("+.")}
     suffixes = tuple("." + root for root in roots)
@@ -53,7 +65,7 @@ def apply(out):
             # Let Mihomo parse upstream YAML and export canonical domain rules.
             original = set() if name == "exchange-direct" else dump(mrs, text)
             if name in ("exchange-direct", "direct"):
-                updated = original | fixed
+                updated = merge_direct(original, fixed)
             else:
                 updated = filter_proxy(original, fixed)
             if updated != original:
